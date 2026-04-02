@@ -28,8 +28,8 @@
 - [ ] \(Опционально) Настоящая связь с сверверами, сайт и прочее... (никогда не реализуется 🤙)
 - [ ] \(Опционально) Больше удобств: изменение задач уже после создания, перетаскиваемые столбцы
 
-## Use-case (а также применый план логики приложения)
-<div align="center"><img width="828" height="1001" alt="Диаграмма без названия drawio (1)" src="https://github.com/user-attachments/assets/daa332a5-7c71-4d01-96fe-b4d0fc60e5e7" /></div>
+## Use-case и блок-схема логики приложения
+<div align="center"><img width="829" height="1151" alt="Диаграмма без названия drawio (3)" src="https://github.com/user-attachments/assets/7a4018a8-1bdc-4c7e-b326-e1f2ae20a9fc" /></div>
 
 
 [license-shield]: https://img.shields.io/github/license/Ileriayo/markdown-badges?style=for-the-badge
