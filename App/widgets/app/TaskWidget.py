@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QLineEdit, QPlainTextEdit, QDateEdit, QAbstractSpinBox
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QLineEdit, QPlainTextEdit, QDateEdit, QAbstractSpinBox, QSizePolicy, QLayout
 from PySide6.QtGui import QFont, QIcon
 from PySide6.QtCore import Qt, QDate, QDateTime
 
@@ -46,13 +46,22 @@ class TaskWidget(MirrorableWidget):
                 background-color: transparent;
             }
         """)
+
+        titleLay = QHBoxLayout();
+        titleLay.setContentsMargins(0, 0, 0, 0)
+        titleLay.setSpacing(5);
+
+        layout.addLayout(titleLay, stretch=1);
+
+
         if not self.original:
+            self.setFixedHeight(100);
             self.deleteBtn = QPushButton()
             self.deleteBtn.setIcon(QIcon(utils.resource_path("ui/close.png")))
             self.deleteBtn.clicked.connect(self.onDelete)
-            layout.addWidget(self.titleLabel)
-            layout.addWidget(self.dueDate)
-            layout.addWidget(self.deleteBtn)
+            self.deleteBtn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+            titleLay.addWidget(self.titleLabel, stretch=3)
+            titleLay.addWidget(self.deleteBtn, stretch=1)
 
             hBottom = QHBoxLayout()
 
@@ -64,10 +73,28 @@ class TaskWidget(MirrorableWidget):
             self.leftBtn.clicked.connect(lambda: self.changeCol(self.cid - 1))
             self.rightBtn.clicked.connect(lambda: self.changeCol(self.cid + 1))
 
+            hBottom.addWidget(self.dueDate)
             hBottom.addWidget(self.leftBtn)
             hBottom.addWidget(self.rightBtn)
 
-            layout.addLayout(hBottom)
+            layout.addLayout(hBottom, stretch=1)
+
+            tagsLayout = QHBoxLayout();
+            for tag in self.task.tags:
+                tagWidget = QLabel(tag);
+                tagWidget.setStyleSheet("background: #007046")
+                tagsLayout.addWidget(tagWidget, stretch=1)
+            
+            workersLayout = QHBoxLayout();
+            for worker in self.task.workers:
+                workerWidget = QLabel(worker);
+                workerWidget.setStyleSheet("background: #0C0874")
+                workersLayout.addWidget(workerWidget, stretch=1)
+            
+            layout.addLayout(tagsLayout);
+            layout.addLayout(workersLayout);
+            
+
             self.refresh()
             return
         
@@ -82,7 +109,6 @@ class TaskWidget(MirrorableWidget):
         self.commentAuthorInput.setPlaceholderText("Как вас зовут")
         self.commentPublishButton.clicked.connect(self.onPublishComment)
 
-        layout.addWidget(self.titleLabel)
         layout.addWidget(self.description)
         layout.addWidget(self.dueDate)
         layout.addWidget(self.comments)
@@ -98,7 +124,6 @@ class TaskWidget(MirrorableWidget):
         if colIndex < 0 or colIndex >= len(columns):
             return
         
-        # ну в 23 часа ночи не грех и нейронку юзнуть по полной
         old_column = self.column
 
         columns[colIndex].tasks.append(

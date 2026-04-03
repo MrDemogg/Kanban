@@ -44,7 +44,6 @@ class CreationDialog(FramelessDialog):
 
         self.descForm = QPlainTextEdit()
         self.descForm.setMinimumHeight(200)
-        self.descForm.setMaximumBlockCount(2)
         self.descForm.setPlaceholderText("Описание (необязательно)")
         self.descForm.setFont(QFont("Segoe UI", 20))
         self.descForm.textChanged.connect(self._descFormLimit)
@@ -81,7 +80,7 @@ class CreationDialog(FramelessDialog):
     
     def _descFormLimit(self):
         text = self.descForm.toPlainText()
-        maxFormLen = 50
+        maxFormLen = 200
         if len(text) > maxFormLen:
             cursor = self.descForm.textCursor()
             cursor.movePosition(QTextCursor.MoveOperation.End)

@@ -89,18 +89,19 @@ class BoardColumnWidget(MirrorableWidget):
         contentWidget = QWidget()
         self.contentLayout = QVBoxLayout(contentWidget)
         self.contentLayout.setContentsMargins(10, 10, 10, 10)
-        self.contentLayout.setSpacing(10)
+        self.contentLayout.setSpacing(20)
         self.contentLayout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
         scrollArea.setWidget(contentWidget)
         scrollArea.setStyleSheet("border: 1px solid gray; border-radius: 5px;")
-        contentWidget.setStyleSheet("background-color: #FADEC3;")
+        contentWidget.setStyleSheet("background-color: #212121;")
 
         centralLay.addWidget(scrollArea, stretch=1)
 
         addBtn = QPushButton()
         addBtn.setIcon(QIcon(utils.resource_path("ui/create.png")))
         addBtn.clicked.connect(self.onAddTask)
+        addBtn.setStyleSheet("background: white;")
         centralLay.addWidget(addBtn)
 
         self.refreshTasks()
