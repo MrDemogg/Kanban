@@ -84,22 +84,26 @@ class HomePage(Page):
         for key, board in boards.items():
             boardWidget = ClickableWidget()
             boardWidget.setObjectName("boardsListItem")
-            boardWidget.setFixedHeight(100)
+            boardWidget.setFixedHeight(120)
             boardWidget.setStyleSheet("""
                 QWidget#boardsListItem {
-                    border: 5px solid #5B6073;
-                    border-radius: 10px;
-                    background-color: #2C2C2C;
+                    border: 2px solid #3E8A9C;
+                    border-radius: 12px;
+                    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                               stop:0 #2A3B42, stop:1 #1A2B32);
                     padding: 10px;
                 }
                 QWidget#boardsListItem:hover {
-                    background-color: #363636;
-                    border-color: #C7CCE1;
+                    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                               stop:0 #3C5360, stop:1 #2A4250);
+                    border-color: #8ACBDB;
+                    transform: scale(1.01);
                 }
             """)
             
-            boardLay = QHBoxLayout(boardWidget)
-            boardLay.setSpacing(0)
+            boardLay = QVBoxLayout(boardWidget)
+            boardLay.setSpacing(6)
+            boardLay.setContentsMargins(12, 8, 12, 8)
 
             titleLay = QVBoxLayout()
             title = QLabel("Title: " + board.title)
@@ -120,8 +124,12 @@ class HomePage(Page):
 
             boardLay.addLayout(titleLay)
             boardLay.addWidget(desc)
-            boardLay.addWidget(deleteBtn)
-            boardLay.setContentsMargins(boardLay.contentsMargins().left(), 20, boardLay.contentsMargins().right(), boardLay.contentsMargins().bottom())
+
+            actionLay = QHBoxLayout()
+            actionLay.setSpacing(8)
+            actionLay.addStretch(1)
+            actionLay.addWidget(deleteBtn)
+            boardLay.addLayout(actionLay)
 
             boardWidget.clicked.connect(lambda k=key: self.selectBoard(k)) # оказывается ламбда не запоминает значения, а лишь присваивает ссылки, вот те раз
             # благо славненький чат джпт подсказал что от этого можно избавится если присвоить параметр другому параметру
