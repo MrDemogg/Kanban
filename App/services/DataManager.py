@@ -65,6 +65,8 @@ class DataManager:
 
         self.save()
 
+        utils.logger.info(f"Создана доска {title} c описанием {description}")
+
         return id
     
     def createColumn(self, bid: str, title: str):

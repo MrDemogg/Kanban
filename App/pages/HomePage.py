@@ -74,6 +74,8 @@ class HomePage(Page):
         boardWidget.deleteLater()
         self.datamanager.data.boards.pop(bid, None)
 
+        utils.logger.info(f"Удалена доска {bid}")
+
         self.datamanager.save()
 
     def updateBoardsList(self):
