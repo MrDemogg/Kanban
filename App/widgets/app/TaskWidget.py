@@ -51,10 +51,10 @@ class TaskWidget(MirrorableWidget):
         titleLay.setContentsMargins(0, 0, 0, 0)
         titleLay.setSpacing(5);
 
-        layout.addLayout(titleLay, stretch=1);
 
 
         if not self.original:
+            layout.addLayout(titleLay, stretch=1);
             self.setFixedHeight(100);
             self.deleteBtn = QPushButton()
             self.deleteBtn.setIcon(QIcon(utils.resource_path("ui/close.png")))
@@ -97,24 +97,36 @@ class TaskWidget(MirrorableWidget):
 
             self.refresh()
             return
-        
+
         self.description = QPlainTextEdit(self.task.description)
         self.description.setReadOnly(True)
+        self.description.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+
         self.comments = QPlainTextEdit()
         self.comments.setReadOnly(True)
+        self.comments.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+
         self.commentInput = QLineEdit()
         self.commentInput.setPlaceholderText("Текст комментария")
-        self.commentPublishButton = QPushButton("Опубликовать")
+        self.commentInput.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.commentInput.setFixedHeight(28)
+
         self.commentAuthorInput = QLineEdit()
         self.commentAuthorInput.setPlaceholderText("Как вас зовут")
+        self.commentAuthorInput.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.commentAuthorInput.setFixedHeight(28)
+
+        self.commentPublishButton = QPushButton("Опубликовать")
+        self.commentPublishButton.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
         self.commentPublishButton.clicked.connect(self.onPublishComment)
 
-        layout.addWidget(self.description)
-        layout.addWidget(self.dueDate)
-        layout.addWidget(self.comments)
-        layout.addWidget(self.commentInput)
-        layout.addWidget(self.commentAuthorInput)
-        layout.addWidget(self.commentPublishButton)
+        layout.addWidget(self.titleLabel, stretch=1)
+        layout.addWidget(self.description, stretch=3)
+        layout.addWidget(self.dueDate, stretch=0)
+        layout.addWidget(self.comments, stretch=2)
+        layout.addWidget(self.commentInput, stretch=0)
+        layout.addWidget(self.commentAuthorInput, stretch=0)
+        layout.addWidget(self.commentPublishButton, stretch=0)
 
         self.refresh()
 
@@ -212,8 +224,7 @@ class TaskWidget(MirrorableWidget):
         mirroredTask = TaskWidget(self.column, task=self.task, original=self)
         mirrorLay.addWidget(mirroredTask)
 
-        titlebarHeight = self.mirrorWindow.titleBar.height() or self.mirrorWindow.titleBar.sizeHint().height()
-        self.mirrorWindow.setMinimumSize(420, 280 + titlebarHeight)
+        self.mirrorWindow.setMinimumSize(420, 520)
 
         self.refresh()
 
