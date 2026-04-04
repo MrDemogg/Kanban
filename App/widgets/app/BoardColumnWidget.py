@@ -286,9 +286,8 @@ class BoardColumnWidget(MirrorableWidget):
 
         mirrorWindowLay = self.mirrorWindow.layout()
         mirrorWindowLay.addWidget(self.mirrored)
-        mirrorWindowLay.setContentsMargins(0, 30, 0, 0)
         self.mirrorWindow.setFixedWidth(self.width())
-        self.mirrorWindow.setFixedHeight(self.height() + 30)
+        self.mirrorWindow.setFixedHeight(self.height() + (self.mirrorWindow.titleBar.height() or self.mirrorWindow.titleBar.sizeHint().height()))
 
     def updateData(self, bid: str = None, title: str = None):
         # Защита от рекурсии

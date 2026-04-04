@@ -15,6 +15,8 @@ class Window(FramelessWindow):
 
         central = QWidget()
         mainlay = QVBoxLayout(central)
+        top_margin = self.titleBar.height() or self.titleBar.sizeHint().height()
+        mainlay.setContentsMargins(0, top_margin, 0, 0)
         self.setLayout(mainlay)
 
         self.titleBar.raise_()

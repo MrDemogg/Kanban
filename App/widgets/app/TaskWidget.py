@@ -212,7 +212,8 @@ class TaskWidget(MirrorableWidget):
         mirroredTask = TaskWidget(self.column, task=self.task, original=self)
         mirrorLay.addWidget(mirroredTask)
 
-        self.mirrorWindow.setMinimumSize(420, 280)
+        titlebarHeight = self.mirrorWindow.titleBar.height() or self.mirrorWindow.titleBar.sizeHint().height()
+        self.mirrorWindow.setMinimumSize(420, 280 + titlebarHeight)
 
         self.refresh()
 
