@@ -259,13 +259,15 @@ class BoardColumnWidget(MirrorableWidget):
 
         if currIdx < 0:
             return
+        
+
+        
+        utils.logger.info(f"Название колонки поменялось с '{self.title}' на '{newTitle}' в доске '{self.bid}'")
 
         self.title = newTitle
         self.titleLabel.setText(newTitle)
         columns[currIdx].title = newTitle
         self.dataManager.save()
-
-        utils.logger.info(f"Название колонки поменялось с '{self.title}' на '{newTitle}' в доске '{self.bid}'")
 
         self.updateTasks()
 
