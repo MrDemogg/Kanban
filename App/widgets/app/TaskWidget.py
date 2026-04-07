@@ -31,21 +31,25 @@ class TaskWidget(MirrorableWidget):
 
         self.titleLabel = QLabel(self.title)
         self.titleLabel.setFont(QFont("Segoe UI", 34))
-        self.dueDate = QDateEdit(QDate.fromString(self.task.due_date))
-        self.dueDate.setReadOnly(True) # потом можно сделать это тоже меняемым но пока-что плевать, времени нет
-        self.dueDate.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
-        self.dueDate.setStyleSheet("""
-            QDateEdit {
-                background-color: transparent;
-                border: none;
-            }
-            QDateEdit:focus {
-                background-color: transparent;
-            }
-            QDateEdit:hover {
-                background-color: transparent;
-            }
-        """)
+        if self.task.due_date != "": 
+            self.dueDate = QDateEdit(QDate.fromString(self.task.due_date))
+            self.dueDate.setReadOnly(True) # потом можно сделать это тоже меняемым но пока-что плевать, времени нет
+            self.dueDate.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
+            self.dueDate.setStyleSheet("""
+                QDateEdit {
+                    background-color: transparent;
+                    border: none;
+                }
+                QDateEdit:focus {
+                    background-color: transparent;
+                }
+                QDateEdit:hover {
+                    background-color: transparent;
+                }
+            """)
+        else:
+            self.dueDate = QLabel("Без срока");
+            self.dueDate.setStyleSheet("color: gray;")
 
         titleLay = QHBoxLayout();
         titleLay.setContentsMargins(0, 0, 0, 0)
